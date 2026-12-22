@@ -1,0 +1,64 @@
+:root{--fondo:#F1F2F4;--papel:#fff;--tinta:#1A1D21;--suave:#5B6470;--linea:#E1E4E8;--acento:#B4440A;--calido:#FFF1E8}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100dvh;display:flex;flex-direction:column;background:var(--fondo);color:var(--tinta);font:16px/1.45 system-ui,sans-serif;overflow-wrap:anywhere}
+h1,h2,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--tinta);outline-offset:2px}
+button{min-height:44px;padding:0 16px;border:1px solid var(--tinta);border-radius:8px;background:var(--papel);color:var(--tinta);font:600 15px system-ui,sans-serif;cursor:pointer}
+button[type=submit]{background:var(--tinta);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+.barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:12px 20px;background:var(--papel);border-bottom:1px solid var(--linea)}
+h1{font-size:18px}
+#aviso{flex:1;color:var(--acento);font-weight:600}
+.barra a{color:inherit;font-weight:600;padding:10px 0}
+main{flex:1;min-height:0;display:grid;grid-template-columns:340px 1fr}
+nav{overflow-y:auto;background:var(--papel);border-right:1px solid var(--linea)}
+#lista button{display:grid;grid-template-columns:1fr auto;gap:2px 8px;width:100%;padding:12px 20px;border:0;border-bottom:1px solid var(--linea);border-radius:0;text-align:left;font-weight:400}
+#lista button:focus-visible{outline-offset:-2px}
+#lista button[aria-current=true]{background:var(--fondo)}
+#lista .espera{background:var(--calido)}
+#lista b,#lista .ultimo{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#lista .hora,#lista .ultimo{color:var(--suave);font-size:14px}
+#lista .marca{color:var(--acento);font-size:14px;font-weight:600}
+#vacio{place-self:center;padding:20px;color:var(--suave)}
+#charla{display:flex;flex-direction:column;min-width:0;min-height:0}
+.cabecera{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:12px 20px;background:var(--papel);border-bottom:1px solid var(--linea)}
+.quien{flex:1 1 200px;min-width:0}
+h2{font-size:17px}
+#detalle{color:var(--suave);font-size:14px}
+#volver{display:none}
+#datos{display:flex;flex-wrap:wrap;gap:4px 24px;padding:10px 20px;background:var(--papel);border-bottom:1px solid var(--linea);font-size:14px}
+#datos:empty{display:none}
+#datos dt{display:inline;color:var(--suave)}
+#datos dd{display:inline;font-weight:600}
+#mensajes{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:8px}
+#mensajes li{max-width:min(560px,85%);padding:8px 12px;border-radius:10px;background:var(--papel);align-self:flex-start}
+#mensajes li:not(.cliente){align-self:flex-end}
+#mensajes .bot{background:#DFE4EA}
+#mensajes .persona{background:var(--tinta);color:#fff}
+#mensajes p{white-space:pre-wrap}
+#mensajes small{display:block;margin-top:2px;font-size:13px;opacity:.8}
+#escribir{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:end;padding:12px 20px;background:var(--papel);border-top:1px solid var(--linea)}
+#escribir label{grid-column:1/-1;font-size:14px;color:var(--suave)}
+textarea{width:100%;padding:10px 12px;border:1px solid #8A929C;border-radius:8px;font:inherit;resize:vertical}
+/* Página de contenido */
+.pagina{display:block;overflow-y:auto}
+.pagina form{max-width:760px;margin:0 auto;padding:24px 20px 0;display:grid;gap:24px}
+.pagina h2{margin-bottom:4px}
+.ayuda{color:var(--suave);font-size:14px;margin-bottom:8px}
+.pagina label{display:block;font-size:14px;font-weight:600;margin:8px 0 4px}
+.pagina input{width:100%;min-height:44px;padding:0 12px;border:1px solid #8A929C;border-radius:8px;font:inherit}
+#conocimiento{min-height:320px}
+#fijas{display:grid;gap:12px;margin-bottom:12px}
+#fijas fieldset{margin:0;padding:8px 16px 16px;border:1px solid var(--linea);border-radius:10px;background:var(--papel)}
+#fijas fieldset button{margin-top:12px}
+.pie{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:12px;padding:12px 0;background:var(--fondo);border-top:1px solid var(--linea)}
+@media (max-width:760px){
+  main{grid-template-columns:1fr}
+  main.abierta nav{display:none}
+  main:not(.abierta) #vacio{display:none}
+  #volver{display:block}
+  #aviso{order:1;flex-basis:100%}
+  #aviso:empty{display:none}
+}

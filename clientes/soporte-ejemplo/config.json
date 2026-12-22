@@ -1,0 +1,59 @@
+{
+  "negocio": {
+    "nombre": "Taller Quebracho",
+    "descripcion": "Taller ficticio de mecánica general y service de autos."
+  },
+  "asistente": {
+    "nombre": "Quebra",
+    "tono": "cordial y directo, en español rioplatense, de vos"
+  },
+  "horario": {
+    "zona": "America/Argentina/Buenos_Aires",
+    "dias": {
+      "lun": ["08:00-12:30", "14:30-18:30"],
+      "mar": ["08:00-12:30", "14:30-18:30"],
+      "mie": ["08:00-12:30", "14:30-18:30"],
+      "jue": ["08:00-12:30", "14:30-18:30"],
+      "vie": ["08:00-12:30", "14:30-18:30"],
+      "sab": ["08:30-12:30"]
+    }
+  },
+  "mensajes": {
+    "bienvenida": "¡Hola! Soy Quebra, el asistente virtual de Taller Quebracho.",
+    "no_texto": "Por ahora solo puedo leer mensajes escritos. ¿Me contás en un texto qué necesitás?",
+    "baja": "Listo, no te vamos a enviar recordatorios. Si nos escribís, te respondemos igual."
+  },
+  "respuestas_fijas": [
+    {
+      "nombre": "horario",
+      "si_contiene": ["horario", "horarios", "a que hora abren", "a que hora cierran", "estan abiertos"],
+      "texto": "Atendemos de lunes a viernes de 8:00 a 12:30 y de 14:30 a 18:30, y los sábados de 8:30 a 12:30."
+    },
+    {
+      "nombre": "direccion",
+      "si_contiene": ["direccion", "donde estan", "donde queda", "ubicacion"],
+      "texto": "Estamos en Av. Siempreverde 1450. Se puede estacionar en la puerta."
+    }
+  ],
+  "datos_a_pedir": {
+    "nombre": "Nombre",
+    "vehiculo": "Marca, modelo y año del vehículo",
+    "problema": "Qué necesita o qué le pasa al vehículo"
+  },
+  "derivacion": {
+    "palabras": ["hablar con una persona", "hablar con alguien", "persona real", "un humano", "asesor", "encargado"],
+    "cuando": [
+      "quiere un turno: juntá los datos del vehículo y derivá para que lo confirmen",
+      "describe una falla de frenos, dirección o humo"
+    ],
+    "en_horario": "Te paso con alguien del taller. Te responde por este mismo chat.",
+    "fuera_de_horario": "Le dejo tu consulta a la gente del taller. Te responden por acá cuando abramos.",
+    "horas_sin_persona": 14
+  },
+  "limites": {
+    "espera_segundos": 4,
+    "respuestas_por_dia": 40,
+    "respuestas_por_dia_total": 800,
+    "dias_de_retencion": 90
+  }
+}

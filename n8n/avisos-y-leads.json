@@ -1,0 +1,260 @@
+{
+  "name": "WhatsApp IA: avisos y leads",
+  "nodes": [
+    {
+      "id": "2358b583-0904-540e-ba3b-daa5ac75e218",
+      "name": "Instrucciones",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -260
+      ],
+      "parameters": {
+        "content": "## Avisos del bot\n1. Webhook: credencial **Header Auth** con nombre `X-Bot-Token` y el valor del secreto `n8n_token`.\n2. Correo: credencial SMTP, y cambiar remitente y destinatario.\n3. Leads: credencial de Google y elegir la planilla, con las columnas `conversacion, fecha, nombre, telefono, datos, resumen`.\n4. Publicar el flujo.",
+        "width": 660,
+        "height": 220
+      }
+    },
+    {
+      "id": "7e00f54f-6afd-5ced-944b-a8f950f3b67f",
+      "name": "Evento del bot",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-ia",
+        "authentication": "headerAuth",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "webhookId": "72ff2393-0d82-51ac-b8ab-555f0b9793e4"
+    },
+    {
+      "id": "a255b5c7-a076-585f-9381-c2c4eee77d44",
+      "name": "Tipo de evento",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "027be389-3286-594b-bf14-be65d0933f19",
+                    "leftValue": "={{ $json.body.tipo }}",
+                    "rightValue": "derivacion",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "derivacion"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "70c237d0-b08d-5610-aeb4-147da4240dac",
+                    "leftValue": "={{ $json.body.tipo }}",
+                    "rightValue": "lead",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "lead"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fe80362c-6f9a-5bd0-b361-e613e8a6d440",
+      "name": "Avisar a una persona",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        460,
+        -100
+      ],
+      "parameters": {
+        "fromEmail": "bot@example.com",
+        "toEmail": "equipo@example.com",
+        "subject": "=WhatsApp: {{ $json.body.nombre || $json.body.telefono || \"un cliente\" }} espera respuesta",
+        "emailFormat": "text",
+        "text": "=Motivo: {{ $json.body.motivo }}\nTeléfono: {{ $json.body.telefono || \"no disponible\" }}\nResponder: {{ $json.body.panel }}\n\n{{ $json.body.resumen }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    },
+    {
+      "id": "c25f5d88-52ff-579e-ad21-b2e9b534eb6a",
+      "name": "Guardar el lead",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        460,
+        100
+      ],
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "list",
+          "value": ""
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "conversacion": "={{ $json.body.cliente }}-{{ $json.body.conversacion }}",
+            "fecha": "={{ $now.toISO() }}",
+            "nombre": "={{ $json.body.nombre }}",
+            "telefono": "={{ $json.body.telefono || $json.body.usuario_id }}",
+            "datos": "={{ Object.entries($json.body.datos).map(([k, v]) => k + ': ' + v).join(' | ') }}",
+            "resumen": "={{ $json.body.resumen }}"
+          },
+          "matchingColumns": [
+            "conversacion"
+          ],
+          "schema": [
+            {
+              "id": "conversacion",
+              "displayName": "conversacion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "fecha",
+              "displayName": "fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nombre",
+              "displayName": "nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "telefono",
+              "displayName": "telefono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "datos",
+              "displayName": "datos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "resumen",
+              "displayName": "resumen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000
+    }
+  ],
+  "connections": {
+    "Evento del bot": {
+      "main": [
+        [
+          {
+            "node": "Tipo de evento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tipo de evento": {
+      "main": [
+        [
+          {
+            "node": "Avisar a una persona",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Guardar el lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

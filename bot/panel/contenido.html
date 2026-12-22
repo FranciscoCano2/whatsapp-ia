@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editar respuestas</title>
+<link rel="stylesheet" href="/panel.css">
+<script defer src="/contenido.js"></script>
+</head>
+<body>
+<header class="barra">
+  <h1>Editar respuestas</h1>
+  <p id="aviso" role="status"></p>
+  <a href="/">Conversaciones</a>
+</header>
+<main class="pagina">
+  <form id="contenido">
+    <section>
+      <h2><label for="bienvenida">Bienvenida</label></h2>
+      <p class="ayuda">Va antes de la primera respuesta a cada contacto nuevo. Vacía, no se envía.</p>
+      <textarea id="bienvenida" rows="2" maxlength="1000"></textarea>
+    </section>
+    <section>
+      <h2>Respuestas fijas</h2>
+      <p class="ayuda">Se envían tal cual cuando una pregunta corta contiene alguna de las frases. No importan mayúsculas ni tildes.</p>
+      <div id="fijas"></div>
+      <button id="agregar" type="button">Agregar respuesta</button>
+    </section>
+    <section>
+      <h2><label for="conocimiento">Información del negocio</label></h2>
+      <p class="ayuda">Precios, plazos, políticas. Es lo único que sabe la IA: si algo no está acá, le pasa la charla a una persona.</p>
+      <textarea id="conocimiento" maxlength="40000" required></textarea>
+    </section>
+    <div class="pie">
+      <button type="submit">Guardar cambios</button>
+      <button id="restaurar" type="button" hidden>Volver a la versión original</button>
+    </div>
+  </form>
+</main>
+<template id="fija">
+  <fieldset>
+    <label>Tema <input name="nombre" required maxlength="80"></label>
+    <label>Frases, una por línea <textarea name="frases" rows="3" required></textarea></label>
+    <label>Respuesta <textarea name="texto" rows="3" required maxlength="1500"></textarea></label>
+    <button type="button">Quitar</button>
+  </fieldset>
+</template>
+</body>
+</html>

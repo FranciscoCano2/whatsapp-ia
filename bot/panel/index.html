@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conversaciones</title>
+<link rel="stylesheet" href="/panel.css">
+<script defer src="/panel.js"></script>
+</head>
+<body>
+<header class="barra">
+  <h1 id="negocio">Conversaciones</h1>
+  <p id="aviso" role="status"></p>
+  <a href="/contenido">Editar respuestas</a>
+</header>
+<main>
+  <nav aria-label="Conversaciones"><ul id="lista"></ul></nav>
+  <section id="charla" aria-label="Conversación" hidden>
+    <div class="cabecera">
+      <button id="volver" type="button">Volver</button>
+      <div class="quien"><h2 id="nombre"></h2><p id="detalle"></p></div>
+      <button id="modo" type="button"></button>
+    </div>
+    <dl id="datos"></dl>
+    <ol id="mensajes" tabindex="0" aria-label="Mensajes"></ol>
+    <form id="escribir">
+      <label for="texto">Tu respuesta</label>
+      <textarea id="texto" rows="2" maxlength="4096" required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+  </section>
+  <p id="vacio">Elegí una conversación para leerla y responder.</p>
+</main>
+</body>
+</html>

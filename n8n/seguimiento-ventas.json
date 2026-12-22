@@ -1,0 +1,76 @@
+{
+  "name": "WhatsApp IA: seguimiento de ventas",
+  "nodes": [
+    {
+      "id": "2358b583-0904-540e-ba3b-daa5ac75e218",
+      "name": "Instrucciones",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -200
+      ],
+      "parameters": {
+        "content": "## Seguimiento\nCada hora le pide al bot que mande los recordatorios que correspondan. El bot decide a quién, según `seguimiento` en el `config.json` del cliente.\nCredencial **Header Auth**: `X-Bot-Token` con el secreto `n8n_token`.",
+        "width": 520,
+        "height": 160
+      }
+    },
+    {
+      "id": "4f653347-7a73-5cb5-bfa0-cc14c6a1c009",
+      "name": "Cada hora",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "8e8c2e96-f2ea-580a-b41d-86bf0f042b0d",
+      "name": "Enviar seguimientos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://whatsapp-ia:8001/api/seguimientos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 300000
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Cada hora": {
+      "main": [
+        [
+          {
+            "node": "Enviar seguimientos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

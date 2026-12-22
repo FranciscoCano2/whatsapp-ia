@@ -1,0 +1,60 @@
+{
+  "negocio": {
+    "nombre": "Muebles Lapacho",
+    "descripcion": "Mueblería ficticia: muebles de madera maciza, en stock y a medida."
+  },
+  "asistente": {
+    "nombre": "Lapa",
+    "tono": "cálido y vendedor sin presionar, en español rioplatense, de vos; hacé una pregunta por mensaje para entender qué busca"
+  },
+  "horario": {
+    "zona": "America/Argentina/Buenos_Aires",
+    "dias": {
+      "lun": ["09:00-18:00"],
+      "mar": ["09:00-18:00"],
+      "mie": ["09:00-18:00"],
+      "jue": ["09:00-18:00"],
+      "vie": ["09:00-18:00"],
+      "sab": ["09:00-13:00"]
+    }
+  },
+  "mensajes": {
+    "bienvenida": "¡Hola! Soy Lapa, la asistente virtual de Muebles Lapacho.",
+    "no_texto": "Todavía no puedo ver fotos ni escuchar audios. ¿Me lo contás por escrito?",
+    "baja": "Listo, no te mandamos más recordatorios. Cuando quieras, escribinos."
+  },
+  "respuestas_fijas": [
+    {
+      "nombre": "medios de pago",
+      "si_contiene": ["medios de pago", "formas de pago", "como se paga", "como puedo pagar"],
+      "texto": "Podés pagar en efectivo o por transferencia con 10% de descuento, o con tarjeta en hasta 6 cuotas sin interés."
+    }
+  ],
+  "datos_a_pedir": {
+    "nombre": "Nombre",
+    "producto": "Qué mueble busca",
+    "medidas": "Medidas o espacio disponible",
+    "zona": "Localidad para el envío",
+    "presupuesto": "Presupuesto aproximado"
+  },
+  "derivacion": {
+    "palabras": ["hablar con una persona", "hablar con alguien", "vendedor", "vendedora", "asesor", "asesora"],
+    "cuando": [
+      "quiere comprar, señar o pagar",
+      "pide un mueble a medida y ya dijo qué busca y las medidas"
+    ],
+    "en_horario": "Te paso con una persona del equipo de ventas. Sigue la charla por acá.",
+    "fuera_de_horario": "Ya le dejé todo anotado al equipo de ventas. Te escriben por acá apenas abramos.",
+    "horas_sin_persona": 16
+  },
+  "seguimiento": {
+    "horas": 5,
+    "texto": "¡Hola! ¿Pudiste pensarlo? Si te quedó alguna duda con el mueble, te ayudo por acá. Si preferís no recibir recordatorios, respondé BAJA."
+  },
+  "limites": {
+    "espera_segundos": 4,
+    "respuestas_por_dia": 40,
+    "respuestas_por_dia_total": 800,
+    "dias_de_retencion": 90
+  }
+}

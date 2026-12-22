@@ -1,0 +1,2 @@
+# El bot no tiene dependencias. Windows no trae la base de zonas horarias que usa zoneinfo.
+tzdata; sys_platform == "win32"
