@@ -20,6 +20,32 @@ class VentanaCerrada(Exception):
     """Pasaron 24 h desde el último mensaje del cliente: WhatsApp no deja mandar texto libre."""
 
 
+# --- Reglas que no necesitan base ni red (también las usa la demo web) ---
+
+def es_baja(texto):
+    return normalizar(texto) in PALABRAS_DE_BAJA
+
+
+def decidir_sin_ia(cliente, texto):
+    """Lo que se resuelve sin gastar IA: pasar a una persona o mandar una respuesta fija. None si nada aplica."""
+    if contiene_frase(texto, cliente.derivar_palabras):
+        return Respuesta("", True, "El cliente pidió hablar con una persona")
+    if len(texto) <= MAX_PARA_FIJA:
+        for fija in cliente.contenido.respuestas_fijas:
+            if contiene_frase(texto, fija.si_contiene):
+                return Respuesta(fija.texto)
+    return None
+
+
+def componer(cliente, decision, contacto_nuevo, instante):
+    """Bienvenida (si es un contacto nuevo), respuesta y aviso de derivación (si corresponde)."""
+    partes = [cliente.contenido.bienvenida if contacto_nuevo else "", decision.texto]
+    if decision.derivar:
+        abierto = cliente.horario.abierto(instante)
+        partes.append(cliente.derivar_en_horario if abierto else cliente.derivar_fuera_de_horario)
+    return "\n\n".join(p for p in partes if p)
+
+
 class Motor:
     def __init__(self, cliente, base, whatsapp, ia, avisar, reloj=time.time):
         self._cliente, self._base, self._whatsapp, self._ia = cliente, base, whatsapp, ia
@@ -41,15 +67,11 @@ class Motor:
         texto = "\n".join(m["texto"] for m in pendientes if m["texto"])
         if not texto:
             return Respuesta(self._cliente.mensaje_no_texto)
-        if normalizar(texto) in PALABRAS_DE_BAJA:
+        if es_baja(texto):
             self._base.dar_de_baja(conversacion["id"])
             return Respuesta(self._cliente.mensaje_baja)
-        if contiene_frase(texto, self._cliente.derivar_palabras):
-            return Respuesta("", True, "El cliente pidió hablar con una persona")
-        if len(texto) <= MAX_PARA_FIJA:
-            for fija in self._cliente.contenido.respuestas_fijas:
-                if contiene_frase(texto, fija.si_contiene):
-                    return Respuesta(fija.texto)
+        if directa := decidir_sin_ia(self._cliente, texto):
+            return directa
         if self._cupo_agotado(conversacion["id"]):
             return Respuesta("", True, "Se alcanzó el límite diario de respuestas automáticas")
         historial = [(m["autor"], m["texto"] or "[%s]" % m["tipo"])
@@ -90,7 +112,8 @@ class Motor:
         if not self._base.sigue_vigente(cid):
             return
         try:
-            self._enviar(conversacion, "bot", self._texto_final(cid, decision))
+            self._enviar(conversacion, "bot", componer(self._cliente, decision, self._base.es_contacto_nuevo(cid),
+                                                       self._reloj()))
         except ErrorEnvio as e:
             registro("whatsapp: no se envió (%s)" % e)
             self._fallo(conversacion, "WhatsApp rechazó la respuesta del bot", reintentar=e.transitorio)
@@ -99,16 +122,6 @@ class Motor:
             self._avisar("lead", self._base.conversacion(cid))
         if decision.derivar:
             self._derivar(cid, decision.motivo or "El bot no pudo resolver la consulta")
-
-    def _texto_final(self, cid, decision):
-        """Bienvenida (si es un contacto nuevo), respuesta y aviso de derivación (si corresponde)."""
-        partes = [decision.texto]
-        if self._base.es_contacto_nuevo(cid):
-            partes.insert(0, self._cliente.contenido.bienvenida)
-        if decision.derivar:
-            abierto = self._cliente.horario.abierto(self._reloj())
-            partes.append(self._cliente.derivar_en_horario if abierto else self._cliente.derivar_fuera_de_horario)
-        return "\n\n".join(p for p in partes if p)
 
     def _fallo(self, conversacion, motivo, reintentar=True):
         """Reintenta con esperas crecientes; si no hay caso, que lo vea una persona."""

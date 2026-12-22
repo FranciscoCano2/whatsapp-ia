@@ -202,20 +202,26 @@ class Entorno:
     puerto_privado: int
     n8n_url: str
     panel_url: str
-    proveedores: tuple
     variables: dict = field(repr=False)
 
     def secreto(self, nombre, obligatorio=True):
-        """Archivo <BOT_SECRETOS>/<nombre> (secretos de Podman) o la variable NOMBRE (desarrollo)."""
-        ruta = os.path.join(self.variables.get("BOT_SECRETOS", "/run/secrets"), nombre)
-        try:
-            with open(ruta, encoding="utf-8") as f:
-                valor = f.read().strip()
-        except OSError:
-            valor = self.variables.get(nombre.upper(), "").strip()
-        if not valor and obligatorio:
-            raise ErrorConfig("falta el secreto «%s»" % nombre)
-        return valor
+        return leer_secreto(self.variables, nombre, obligatorio)
+
+
+def leer_proveedores(variables):
+    return tuple(p.strip().lower() for p in variables.get("IA_PROVEEDORES", "groq,gemini").split(",") if p.strip())
+
+
+def leer_secreto(variables, nombre, obligatorio=True):
+    """Archivo <BOT_SECRETOS>/<nombre> (secretos de Podman) o la variable NOMBRE (desarrollo)."""
+    try:
+        with open(os.path.join(variables.get("BOT_SECRETOS", "/run/secrets"), nombre), encoding="utf-8") as f:
+            valor = f.read().strip()
+    except OSError:
+        valor = variables.get(nombre.upper(), "").strip()
+    if not valor and obligatorio:
+        raise ErrorConfig("falta el secreto «%s»" % nombre)
+    return valor
 
 
 def cargar_entorno(variables=None):
@@ -239,6 +245,5 @@ def cargar_entorno(variables=None):
         puerto_privado=privado,
         n8n_url=v.get("N8N_URL", "").strip(),
         panel_url=v.get("PANEL_URL", "").strip(),
-        proveedores=tuple(p.strip().lower() for p in v.get("IA_PROVEEDORES", "groq,gemini").split(",") if p.strip()),
         variables=v,
     )

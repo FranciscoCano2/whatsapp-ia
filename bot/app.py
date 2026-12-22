@@ -23,7 +23,7 @@ class App:
         self.cliente = cargar_cliente(entorno.carpeta_cliente)
         token_n8n = entorno.secreto("n8n_token", obligatorio=bool(entorno.n8n_url))
         whatsapp = WhatsApp(entorno.meta_url, entorno.telefono_id, entorno.secreto("meta_token"))
-        ia = IA(self.cliente, crear_proveedores(entorno))
+        ia = IA(self.cliente, crear_proveedores(entorno.variables))
         app_secret, verificacion = entorno.secreto("meta_app_secret"), entorno.secreto("meta_verificacion")
         clave_panel = entorno.secreto("panel_clave")
         self.base = Base(entorno.base_datos)

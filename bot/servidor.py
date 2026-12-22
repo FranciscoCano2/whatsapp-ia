@@ -37,7 +37,7 @@ def iguales(a, b):
     return hmac.compare_digest(a.encode("utf-8", "replace"), b.encode("utf-8", "replace"))
 
 
-class _Manejador(BaseHTTPRequestHandler):
+class Manejador(BaseHTTPRequestHandler):
     timeout = 20
     server_version, sys_version = "bot", ""
     cuerpo_leido = False
@@ -81,7 +81,7 @@ class _Manejador(BaseHTTPRequestHandler):
 
 
 def crear_publico(puerto, motor, telefono_id, app_secret, verificacion):
-    class Publico(_Manejador):
+    class Publico(Manejador):
         def do_GET(self):
             if self.ruta() == "/whatsapp/salud":
                 return self.contestar(200, b"ok")
@@ -132,7 +132,7 @@ class Fallos:
 def crear_privado(puerto, motor, base, cliente, editor, clave_panel, token_n8n):
     fallos = Fallos()
 
-    class Privado(_Manejador):
+    class Privado(Manejador):
         def contestar(self, estado, cuerpo=b"", tipo="text/plain; charset=utf-8", cabeceras=()):
             super().contestar(estado, cuerpo, tipo, (
                 ("Content-Security-Policy", "default-src 'self'; frame-ancestors 'none'; base-uri 'none'"),

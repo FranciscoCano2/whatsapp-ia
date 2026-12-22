@@ -11,7 +11,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from .config import DIAS, MAX_RESPUESTA, ErrorConfig
+from .config import DIAS, MAX_RESPUESTA, ErrorConfig, leer_proveedores, leer_secreto
 from .texto import limpiar, registro
 
 CONOCIDOS = {
@@ -120,21 +120,21 @@ class Proveedor:
             return json.loads(r.read())["choices"][0]["message"]["content"]
 
 
-def crear_proveedores(entorno):
+def crear_proveedores(variables):
     """De IA_PROVEEDORES. Uno que no es conocido necesita IA_<NOMBRE>_URL e IA_<NOMBRE>_MODELO."""
     lista = []
-    for nombre in entorno.proveedores:
+    for nombre in leer_proveedores(variables):
         prefijo = "IA_%s_" % nombre.upper()
         url, modelo = CONOCIDOS.get(nombre, ("", ""))
-        url = entorno.variables.get(prefijo + "URL") or url
-        modelo = entorno.variables.get(prefijo + "MODELO") or modelo
+        url = variables.get(prefijo + "URL") or url
+        modelo = variables.get(prefijo + "MODELO") or modelo
         if not url or not modelo:
             raise ErrorConfig("proveedor «%s»: faltan %sURL y %sMODELO" % (nombre, prefijo, prefijo))
         try:
-            parametros = json.loads(entorno.variables.get(prefijo + "PARAMETROS") or "{}")
+            parametros = json.loads(variables.get(prefijo + "PARAMETROS") or "{}")
         except ValueError:
             raise ErrorConfig("%sPARAMETROS no es JSON" % prefijo) from None
-        clave = entorno.secreto("ia_" + nombre, obligatorio=False)
+        clave = leer_secreto(variables, "ia_" + nombre, obligatorio=False)
         if clave:
             lista.append(Proveedor(nombre, url, modelo, clave, parametros))
         else:
