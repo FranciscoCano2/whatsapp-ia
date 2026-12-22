@@ -79,6 +79,7 @@ async function actualizar() {
   try {
     if (actual) {
       const id = actual;
+      if (!Object.keys(etiquetas).length) etiquetas = (await api("conversaciones")).etiquetas;
       const charla = await api("conversaciones/" + id);
       if (id !== actual) return;
       pintarCharla(charla);

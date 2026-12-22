@@ -45,4 +45,5 @@ Pruebas: `python -m unittest discover -s pruebas -t .`
 - El texto libre solo se puede enviar dentro de las **24 horas** del último mensaje del cliente. Después hace falta una plantilla aprobada (etapa 5). El bot y el panel respetan ese límite.
 - Un usuario puede ocultar su número: llega solo un identificador. El bot lo contempla, pero en esos leads no hay teléfono.
 - Las condiciones de WhatsApp prohíben ofrecer asistentes de IA de uso general. Un bot que atiende a los clientes de un negocio está permitido; por eso las instrucciones lo limitan a los temas del negocio.
+- Meta cobra las respuestas desde el 1/10/2026, también dentro de las 24 horas: los primeros 1.000 mensajes por mes de cada número son gratis y después se paga cada uno, según el país. Hay que cargar un medio de pago en Meta ([precios](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)).
 - Las charlas pasan por el proveedor de IA. **Con clientes reales, no usar la capa gratuita de Gemini**: Google puede usar lo que se le manda para mejorar sus modelos.
