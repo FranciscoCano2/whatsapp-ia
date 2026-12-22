@@ -29,6 +29,10 @@ Se charla por consola, sin cuenta de Meta; el panel queda en http://127.0.0.1:80
 
 Pruebas: `python -m unittest discover -s pruebas -t .`
 
+**Demo web.** `arrancar_demo.py` deja charlar con los clientes de ejemplo desde una página, con la IA de verdad y sin WhatsApp ni base (`bot/demo.py`). Es lo que usa la página `/whatsapp/` del portfolio. No guarda las charlas y tiene límites por visitante (`DEMO_POR_HORA`) y por día (`DEMO_POR_DIA`).
+
+**Examen.** `python -m herramientas.examen` le hace preguntas difíciles a la IA de verdad y marca las respuestas con precios inventados o que tenían que derivar y no lo hicieron. Necesita `IA_GROQ` o `IA_GEMINI`; con `en` lo hace en inglés.
+
 ## Estructura
 
 | Carpeta | Qué hay |

@@ -1,0 +1,84 @@
+{
+  "negocio": {
+    "nombre": "Muebles Lapacho",
+    "descripcion": "A made-up furniture shop in Argentina: solid wood furniture, in stock and made to measure."
+  },
+  "asistente": {
+    "nombre": "Lapa",
+    "tono": "warm, helpful and never pushy; ask one question per message to find out what they need. Write everything in English, including «motivo» and «datos»"
+  },
+  "horario": {
+    "zona": "America/Argentina/Buenos_Aires",
+    "dias": {
+      "lun": [
+        "09:00-18:00"
+      ],
+      "mar": [
+        "09:00-18:00"
+      ],
+      "mie": [
+        "09:00-18:00"
+      ],
+      "jue": [
+        "09:00-18:00"
+      ],
+      "vie": [
+        "09:00-18:00"
+      ],
+      "sab": [
+        "09:00-13:00"
+      ]
+    }
+  },
+  "mensajes": {
+    "bienvenida": "Hi! I'm Lapa, the virtual assistant at Muebles Lapacho.",
+    "no_texto": "I can't see photos or listen to voice notes yet. Could you write it down for me?",
+    "baja": "Done, we won't send you any more reminders. Write to us whenever you like."
+  },
+  "respuestas_fijas": [
+    {
+      "nombre": "payment methods",
+      "si_contiene": [
+        "payment methods",
+        "payment options",
+        "how can i pay",
+        "how do i pay"
+      ],
+      "texto": "You can pay by cash or bank transfer with a 10% discount, or by card in up to 6 interest-free installments."
+    }
+  ],
+  "datos_a_pedir": {
+    "nombre": "Name",
+    "producto": "What furniture they want",
+    "medidas": "Size or space available",
+    "zona": "Town for delivery",
+    "presupuesto": "Approximate budget"
+  },
+  "derivacion": {
+    "palabras": [
+      "talk to a person",
+      "speak to a person",
+      "talk to someone",
+      "speak to someone",
+      "salesperson",
+      "real person"
+    ],
+    "cuando": [
+      "they want to buy, leave a deposit or pay",
+      "they ask for a made-to-measure piece and have already said what and which size"
+    ],
+    "en_horario": "I'm passing you to someone on the sales team. The chat continues right here.",
+    "fuera_de_horario": "I've left everything noted for the sales team. They'll write to you here as soon as we open.",
+    "horas_sin_persona": 16
+  },
+  "seguimiento": {
+    "horas": 5,
+    "texto": "Hi! Have you had a chance to think it over? If you still have questions, I'm here to help. If you'd rather not get reminders, reply STOP."
+  },
+  "limites": {
+    "espera_segundos": 4,
+    "respuestas_por_dia": 40,
+    "respuestas_por_dia_total": 800,
+    "dias_de_retencion": 90
+  }
+}

@@ -5,7 +5,7 @@
 | 1. Núcleo | Webhook, IA con respaldo, bienvenida, respuestas fijas, paso a una persona, panel con edición de contenido, datos del interesado, seguimiento, simulador | Las pruebas pasan y se puede charlar en el simulador | Hecha |
 | 2. WhatsApp de prueba | App en Meta con número de prueba, claves de IA reales, ajuste de las instrucciones con charlas reales | Un celular real conversa con el bot y es derivado | Falta |
 | 3. Servidor | Repo en GitHub, integración en `arya-web` (Caddy, `desplegar.sh`), n8n con correo y Google Sheets | Una derivación llega por correo y un lead aparece en la planilla | Rama `feat/whatsapp-ia` de `arya-web`, sin instalar |
-| 4. Portfolio | Página `/whatsapp` en `arya-web` (ES y EN) con el caso, capturas y una demo | Se puede mandar el enlace en una propuesta | Falta |
+| 4. Portfolio | Página `/whatsapp` en `arya-web` (ES y EN) con el caso, capturas y una demo | Se puede mandar el enlace en una propuesta | Página con demo guiada en la rama `feat/pagina-whatsapp` y con IA en `feat/demo-ia`, sin publicar. Falta el examen con la IA real |
 | 5. Según el cliente | Plantillas aprobadas, audios transcriptos, fotos, turnos en Google Calendar, CRM, stock en vivo, métricas | Cada una se cotiza aparte | Falta |
 
 ## Qué cubre de cada pedido
